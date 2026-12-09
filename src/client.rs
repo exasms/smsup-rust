@@ -17,12 +17,13 @@ pub const DEFAULT_BASE_URL: &str = "https://api.sms-up.com";
 
 /// Endpoint paths, relative to the base URL.
 pub mod paths {
-    /// Send Message.
+    /// Send Message: `POST /sms/send`.
     ///
-    /// **Not stated in the API document v2.00** (the page with the URL table is
-    /// cut off). This default follows the ANTS platform the document is based
-    /// on. Override it with [`ClientBuilder::send_path`](crate::ClientBuilder::send_path)
-    /// if SMS UP gives you a different path.
+    /// The API document v2.00 leaves this path out (the page with the URL
+    /// table is cut off). It is confirmed by real sends against
+    /// `https://api.sms-up.com`. Override it with
+    /// [`ClientBuilder::send_path`](crate::ClientBuilder::send_path) if your
+    /// account uses a different endpoint.
     pub const SEND_SMS: &str = "/sms/send";
     /// Account balance: `POST /account/balance`.
     pub const BALANCE: &str = "/account/balance";

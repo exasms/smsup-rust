@@ -6,7 +6,7 @@ Async Rust client for the SMS UP HTTP API v2.00: send SMS, check account balance
 
 | Document section | Endpoint | Crate API |
 |---|---|---|
-| Send Message | `POST {base}/sms/send` ⚠️ see below | `Client::send_sms` |
+| Send Message | `POST {base}/sms/send` (see note below) | `Client::send_sms` |
 | Account balance | `POST {base}/account/balance` | `Client::balance` |
 | RequestOTP | `POST {base}/otp/requestOTP` | `Client::request_otp` |
 | ResendOTP | `POST {base}/otp/resendOTP` | `Client::resend_otp` |
@@ -15,16 +15,16 @@ Async Rust client for the SMS UP HTTP API v2.00: send SMS, check account balance
 | Status & error codes (general, detailed, OTP) | – | `GeneralStatus`, `status::STATUS_CODES`, `status::lookup`, `OtpStatusCode` |
 | Authorization (Basic, `api-key` header) | – | `Auth::basic`, `Auth::api_key` |
 
-> ⚠️ **Send Message path.** The API document v2.00 cuts off the page with the Send
-> Message URL. The client defaults to `/sms/send`, the path used by the ANTS platform
-> the document's examples come from. If SMS UP gives you a different path, set it:
+> **Send Message path.** The API document v2.00 cuts off the page with the Send
+> Message URL. The path is `/sms/send`, confirmed by real sends against
+> `https://api.sms-up.com`. If your account uses a different endpoint, override it with
 > `Client::builder(base, auth).send_path("/your/path")`.
 
 ## Install
 
 ```toml
 [dependencies]
-smsup = { git = "https://github.com/exasms/smsup-rust" }
+smsup = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
