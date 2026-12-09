@@ -1,0 +1,26 @@
+[package]
+name = "smsup"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Async Rust client for the SMS UP HTTP API v2.00 (send SMS, balance, OTP, delivery-report callbacks)"
+license = "MIT"
+readme = "README.md"
+keywords = ["sms", "sms-up", "otp", "thailand", "api"]
+categories = ["api-bindings", "web-programming::http-client"]
+
+[features]
+default = ["xml"]
+# Parse delivery-report callbacks sent as application/xml.
+xml = ["dep:quick-xml"]
+
+[dependencies]
+quick-xml = { version = "0.42.0", features = ["serialize"], optional = true }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls", "http2"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6.5"
