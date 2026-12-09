@@ -24,7 +24,7 @@ Async Rust client for the SMS UP HTTP API v2.00: send SMS, check account balance
 
 ```toml
 [dependencies]
-smsup = { git = "<this repository URL>" }  # or { path = "../smsup-rust" }
+smsup = { git = "https://github.com/exasms/smsup-rust" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
