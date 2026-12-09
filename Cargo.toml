@@ -6,6 +6,8 @@ rust-version = "1.85"
 description = "Async Rust client for the SMS UP HTTP API v2.00 (send SMS, balance, OTP, delivery-report callbacks)"
 license = "MIT"
 readme = "README.md"
+repository = "https://github.com/exasms/smsup-rust"
+documentation = "https://docs.rs/smsup"
 keywords = ["sms", "sms-up", "otp", "thailand", "api"]
 categories = ["api-bindings", "web-programming::http-client"]
 
